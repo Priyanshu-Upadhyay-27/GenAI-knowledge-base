@@ -32,6 +32,7 @@ def read_request(conn):
         if not chunk:
             break
         body += chunk
+    body = body[:length]
 
     return request_line, headers, body
 
