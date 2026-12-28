@@ -46,4 +46,19 @@ print(r.text)          # the raw response, before any parsing
 # for event in stream:
 #     print(event)
 
+"""Image Generation"""
+import base64
+from google import genai
+from dotenv import load_dotenv
 
+load_dotenv()
+
+client = genai.Client()
+
+interaction = client.interactions.create(
+    model="gemini-nano-banana-3",
+    input="Generate an image of a futuristic city skyline at sunset",
+)
+
+with open("generated_image.png", "wb") as f:
+    f.write(base64.b64decode(interaction.output_image.data))
