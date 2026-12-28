@@ -28,3 +28,22 @@ r = httpx.post(URL, headers=headers, json=body, timeout=30)
 print(r.status_code)
 print(r.text)          # the raw response, before any parsing
 
+
+
+"""Streaming Text"""
+# from google import genai
+# from dotenv import load_dotenv
+#
+# load_dotenv()
+#
+# client = genai.Client()
+#
+# stream = client.interactions.create(
+#     model="gemini-helium",
+#     input="Explain how AI works",
+#     stream=True
+# )
+# for event in stream:
+#     print(event)
+
+
