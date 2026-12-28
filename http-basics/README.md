@@ -223,3 +223,5 @@ How this connects to GenAI work
 An LLM API call is exactly this: an HTTP request with headers and a JSON body, and a JSON response. SDKs build and parse these for you.
 Retries, timeouts, and status-code handling (Unit 2.7) come straight from what you saw.
 Streaming tokens is the same idea as reading in chunks, with the connection kept open longer.
+
+Finally, understood Client Server Architecture which such depth, how client works and how server works. Whats the request format etc. 
