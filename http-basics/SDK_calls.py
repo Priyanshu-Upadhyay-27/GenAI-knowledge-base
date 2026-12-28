@@ -1,11 +1,30 @@
-from google import genai
+# from google import genai
+# from dotenv import load_dotenv
+# load_dotenv()
+#
+# client = genai.Client()
+#
+# interaction = client.interactions.create(
+#     model="gemini-helium",
+#     input="Explain how AI works in a few words"
+# )
+# print(interaction.output_text)
+################################################################################################
+
+"""Using httpx to send a request in the standard http format and getting a response"""
+import os
+import httpx
 from dotenv import load_dotenv
+
 load_dotenv()
+API_KEY = os.environ["GEMINI_API_KEY"]
+MODEL = os.environ["GEMINI_MODEL"]
+URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 
-client = genai.Client()
+headers = {"x-goog-api-key": API_KEY, "Content-Type": "application/json"}
+body = {"contents": [{"parts": [{"text": "Explain tokens in one sentence."}]}]}
 
-interaction = client.interactions.create(
-    model="gemini-helium",
-    input="Explain how AI works in a few words"
-)
-print(interaction.output_text)
+r = httpx.post(URL, headers=headers, json=body, timeout=30)
+print(r.status_code)
+print(r.text)          # the raw response, before any parsing
+
