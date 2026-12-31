@@ -225,3 +225,11 @@ Retries, timeouts, and status-code handling (Unit 2.7) come straight from what y
 Streaming tokens is the same idea as reading in chunks, with the connection kept open longer.
 
 Finally, understood Client Server Architecture which such depth, how client works and how server works. Whats the request format etc. 
+
+Wrapping Up:
+Done with Client and Server from Scratch and sending raw requests.
+Worked with Google SDK and tested different models like helium, 3.5 flash etc.
+Understood how state is maintained during a conversation.
+Conversation can be stateful and stateless depending on who manages the history
+Learn token counting and different types of error encounter
+Got the overall idea, what those high level abstraction modules like langchain and SDKs hide beneath them.
