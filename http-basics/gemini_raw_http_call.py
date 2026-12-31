@@ -40,7 +40,6 @@ usage = data["usage"]
 print("reply:", reply)
 print("tokens in/out/total:",
       usage["total_input_tokens"], usage["total_output_tokens"], usage["total_tokens"])
-print("------------------------------------------------------------------------------------------")
 
 def call(url=URL, headers=headers, body=body, timeout=timeout):
     start = time.perf_counter()
