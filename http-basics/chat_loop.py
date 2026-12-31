@@ -4,23 +4,22 @@ load_dotenv()
 
 client = genai.Client()
 
-# history = [
-#     {
-#         "type": "user_input",
-#         "content": [{"type": "text", "text": "I have 2 dogs in my house."}]
-#     }
-# ]
-#
-# interaction1 = client.interactions.create(
-#     model="gemini-3.5-flash-lite",
-#     store=False,
-#     input=history
-# )
-# print("Response 1:", interaction1.steps[-1].content[0].text)
-#
-# for step in interaction1.steps:
-#     history.append(step.model_dump())
-history = []
+history = [
+    {
+        "type": "user_input",
+        "content": [{"type": "text", "text": "I have 2 dogs in my house."}]
+    }
+]
+
+interaction1 = client.interactions.create(
+    model="gemini-3.5-flash-lite",
+    store=False,
+    input=history
+)
+print("Response 1:", interaction1.steps[-1].content[0].text)
+
+for step in interaction1.steps:
+    history.append(step.model_dump())
 
 history.append({
     "type": "user_input",
