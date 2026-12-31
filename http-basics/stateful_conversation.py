@@ -27,7 +27,6 @@ def ask(text, previous_id=None):
         print(r.text[:500])
         r.raise_for_status()
     data = r.json()
-    data = r.json()
 
     reply = ""
     for step in data["steps"]:
