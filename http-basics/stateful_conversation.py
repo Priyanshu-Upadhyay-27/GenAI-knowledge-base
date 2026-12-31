@@ -1,4 +1,6 @@
-
+# The model itself remembers nothing between requests. Someone has to show it the earlier conversation every time.
+# Stateless means you do the showing. Stateful means Google does it for you.
+import os
 import time
 import httpx
 from dotenv import load_dotenv
