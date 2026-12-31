@@ -4,8 +4,6 @@ import httpx
 from dotenv import load_dotenv
 
 
-
-
 load_dotenv()
 API_KEY = os.environ["GEMINI_API_KEY"]
 MODEL = os.environ["GEMINI_MODEL"]
